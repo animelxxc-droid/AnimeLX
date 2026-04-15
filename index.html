@@ -3,217 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AnimeLX | Jujutsu Kaisen 1. Bölüm İzle</title>
+    <title>AnimeLX | Genel Anime Platformu</title>
     <style>
-        /* JJK Siyah-Mor Teması */
         :root {
-            --main-color: #6b46c1; /* Sukuna/Gojo Moru */
-            --bg-color: #0a0a0a;
-            --box-bg: #161616;
+            --primary: #6b46c1;
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
         }
 
         body {
-            background-color: var(--bg-color);
+            background-color: var(--bg);
             color: white;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Segoe UI', sans-serif;
             margin: 0;
             padding: 0;
-            overflow-x: hidden;
         }
 
-        header {
-            background: linear-gradient(to right, #000, var(--main-color), #000);
-            padding: 15px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(107, 70, 193, 0.4);
-            font-size: 28px;
-            font-weight: bold;
-            letter-spacing: 3px;
-        }
-
-        .container {
-            max-width: 1300px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
-        /* Video Oynatıcı Alanı */
-        .video-container {
-            position: relative;
+        /* Navigasyon */
+        nav {
             background: #000;
-            border: 4px solid var(--box-bg);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            transition: all 0.4s ease; /* Büyütme küçültme animasyonu */
-        }
-
-        /* Büyütme Efekti */
-        .video-container.expanded {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 9999;
-            border: none;
-            border-radius: 0;
-        }
-
-        .video-wrapper {
-            position: relative;
-            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-            height: 0;
-        }
-
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        /* Kontrol Paneli (Büyütme Butonu) */
-        .player-controls {
-            background: var(--box-bg);
-            padding: 15px;
+            padding: 15px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 2px solid var(--primary);
         }
 
-        .btn-toggle {
-            background: var(--main-color);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: 0.3s;
+        .logo { font-size: 24px; font-weight: bold; letter-spacing: 2px; color: var(--primary); }
+
+        .container { padding: 20px 5%; }
+
+        /* Video Alanı */
+        .main-player {
+            width: 100%;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid #333;
         }
 
-        .btn-toggle:hover {
-            background: #805ad5;
-            transform: scale(1.05);
-        }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
-        /* Bilgi Alanı */
-        .anime-info {
-            margin-top: 25px;
+        /* Anime Listesi Grid */
+        .anime-grid {
             display: grid;
-            grid-template-columns: 3fr 1fr;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
             gap: 20px;
         }
 
-        .details {
-            background: var(--box-bg);
-            padding: 25px;
-            border-radius: 12px;
-        }
-
-        .details h1 { margin-top: 0; color: var(--main-color); }
-
-        .sidebar {
-            background: var(--box-bg);
-            padding: 20px;
-            border-radius: 12px;
-        }
-
-        .ep-list { list-style: none; padding: 0; }
-        .ep-item {
-            padding: 12px;
-            background: #252525;
-            margin-bottom: 8px;
-            border-radius: 6px;
-            cursor: pointer;
-            border-left: 4px solid transparent;
-        }
-
-        .ep-item.active {
-            border-left-color: var(--main-color);
-            background: #333;
-        }
-
-        /* Pikselli Sukuna Süsü */
-        .sukuna-icon {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 80px;
-            opacity: 0.6;
-            filter: grayscale(100%);
+        .anime-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
             transition: 0.3s;
+            cursor: pointer;
+            border: 1px solid #222;
         }
-        .sukuna-icon:hover { opacity: 1; filter: grayscale(0%); }
 
+        .anime-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .anime-card img { width: 100%; height: 250px; object-fit: cover; }
+        .anime-card h4 { padding: 10px; margin: 0; font-size: 14px; text-align: center; }
+
+        /* Basit Bölüm Butonları */
+        .ep-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .ep-btn {
+            background: #333;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .ep-btn:hover, .ep-btn.active { background: var(--primary); }
     </style>
 </head>
 <body>
 
-    <header>ANIMELX</header>
+    <nav>
+        <div class="logo">ANIMELX</div>
+        <div style="font-size: 14px; color: #888;">Herkes İçin Anime</div>
+    </nav>
 
     <div class="container">
-        <div id="mainPlayer" class="video-container">
+        <div class="main-player">
             <div class="video-wrapper">
-                <iframe 
-                    id="videoFrame"
-                    src="https://www.youtube.com/embed/QLgpNBVcoL8?rel=0&modestbranding=1&showinfo=0" 
-                    allowfullscreen>
-                </iframe>
+                <iframe src="https://drive.google.com/file/d/1JY0-hb1QcX-SRj_UQBaa1RyDPQeLeJ0W/preview"></iframe>
             </div>
-            <div class="player-controls">
-                <span>Şu an İzlenen: <b>1. Bölüm (Dublaj)</b></span>
-                <button class="btn-toggle" onclick="toggleScreen()">SİNEMA MODU (BÜYÜT/KÜÇÜLT)</button>
+            <div style="padding: 15px; background: var(--card-bg);">
+                <h2 style="margin: 0; font-size: 20px;">Jujutsu Kaisen - 1. Bölüm (Dublaj)</h2>
+                <div class="ep-buttons">
+                    <a href="#" class="ep-btn active">Bölüm 1</a>
+                    <a href="#" class="ep-btn">Bölüm 2 (Yükle)</a>
+                    <a href="#" class="ep-btn">Bölüm 3 (Yükle)</a>
+                </div>
             </div>
         </div>
 
-        <div class="anime-info">
-            <div class="details">
-                <h1>Jujutsu Kaisen - 1. Sezon 1. Bölüm</h1>
-                <p style="color: #aaa;">Itadori Yuji, Ryomen Sukuna'nın parmağını yedi ve hayatı sonsuza dek değişti. Lanetlerin dünyasına hoş geldiniz!</p>
-                <hr style="border: 0.5px solid #333;">
-                <div style="display: flex; gap: 10px;">
-                    <span style="background: #e53e3e; padding: 5px 10px; border-radius: 4px; font-size: 12px;">TÜRKÇE DUBLAJ</span>
-                    <span style="background: #3182ce; padding: 5px 10px; border-radius: 4px; font-size: 12px;">FULL HD</span>
-                </div>
+        <hr style="border: 0; border-top: 1px solid #333; margin: 40px 0;">
+
+        <h3>Tüm Animeler</h3>
+        <div class="anime-grid">
+            <div class="anime-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BNGY4MTg3NzgtMmFkZi00NTg5LWExYjMtNmYwMzcwNzRjYDMyXkEyXkFqcGdeQXVyMTI2OTAyNQ@@._V1_.jpg" alt="JJK">
+                <h4>Jujutsu Kaisen</h4>
             </div>
 
-            <div class="sidebar">
-                <h3>DİĞER BÖLÜMLER</h3>
-                <ul class="ep-list">
-                    <li class="ep-item active">Bölüm 1: Ryomen Sukuna</li>
-                    <li class="ep-item">Bölüm 2: Kendim İçin</li>
-                    <li class="ep-item">Bölüm 3: Çelik Kız</li>
-                </ul>
+            <div class="anime-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BODcwNWE3OTItMDdmNy00MjJmLWE1OTAtMDU1N2Y2NDVjZWQzXkEyXkFqcGdeQXVyNTAyODkwOQ@@._V1_.jpg" alt="Blue Lock">
+                <h4>Blue Lock</h4>
+            </div>
+
+            <div class="anime-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BN2IwMzYyMDItZGY5YS00N2RmLWE4ZGItN2U5NWNmNjZlY2UyXkEyXkFqcGdeQXVyMzgxODM4NjM@._V1_.jpg" alt="Tokyo Ghoul">
+                <h4>Tokyo Ghoul</h4>
+            </div>
+
+            <div class="anime-card">
+                <img src="https://m.media-amazon.com/images/M/MV5BNDFjYTIxMjctYTQ2ZC00YzQ4LWE3ZTEtZWRlNWZlZWIwMGQ3XkEyXkFqcGdeQXVyMzgxODM4NjM@._V1_.jpg" alt="Naruto">
+                <h4>Naruto</h4>
             </div>
         </div>
     </div>
 
-    <img src="image_6.png" class="sukuna-icon" alt="Sukuna">
-
-    <script>
-        function toggleScreen() {
-            const player = document.getElementById('mainPlayer');
-            player.classList.toggle('expanded');
-            
-            // Eğer büyütülmüşse sayfayı kaydırmayı engelle
-            if(player.classList.contains('expanded')) {
-                document.body.style.overflow = 'hidden';
-            } else {
-                document.body.style.overflow = 'auto';
-            }
-        }
-
-        // ESC tuşuyla küçültme
-        document.addEventListener('keydown', (e) => {
-            if (e.key === "Escape") {
-                const player = document.getElementById('mainPlayer');
-                if(player.classList.contains('expanded')) toggleScreen();
-            }
-        });
-    </script>
 </body>
 </html>
